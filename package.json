@@ -1,0 +1,60 @@
+{
+  "name": "@dogejs/cli",
+  "version": "0.3.1",
+  "description": "Command-line tools for Dogecoin layer 1: batch payouts, sweeping, offline signing, multisig. Not audited.",
+  "keywords": [
+    "dogecoin",
+    "doge",
+    "cli",
+    "payout",
+    "sweep",
+    "multisig",
+    "offline-signing",
+    "psbt"
+  ],
+  "homepage": "https://dogejs.com/cli/",
+  "bugs": {
+    "url": "https://github.com/DogeJS-Dev/cli/issues",
+    "email": "hello@dogejs.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DogeJS-Dev/cli.git"
+  },
+  "author": "DogeJS contributors <hello@dogejs.com> (https://dogejs.com/)",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p .",
+    "prepare": "node -e \"if(!require('fs').existsSync('build.mjs'))process.exit(0);require('child_process').execSync('npm run build',{stdio:'inherit'})\""
+  },
+  "dependencies": {
+    "@dogejs/backends": "github:DogeJS-Dev/backends#v0.3.0",
+    "@dogejs/core": "github:DogeJS-Dev/core#v0.4.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  },
+  "bin": {
+    "dogejs": "dist/cli.mjs"
+  },
+  "private": true,
+  "files": [
+    "dist",
+    "THIRD_PARTY_LICENSES",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

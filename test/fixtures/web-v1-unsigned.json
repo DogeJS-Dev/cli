@@ -1,0 +1,19 @@
+{
+  "format": "dogejs-unsigned-tx",
+  "version": 1,
+  "network": "testnet",
+  "status": "UNSIGNED",
+  "unsignedTxHex": "0100000001011531c2f971507bda9a77e812dc9a8645d1f127b254a0528afd4214a8b1dee60100000000ffffffff0200e1f505000000001976a91466d0cb7b78367585202db5b8f035d59122c73bfc88ac30d3bf23000000001976a914f1ab735839c29e3a02c29b3cbafc2bb442743b8d88ac00000000",
+  "feeKoinu": "226000",
+  "estimatedSignedSize": 226,
+  "prevouts": [
+    {
+      "txid": "e6deb1a81442fd8a52a054b227f1d145869adc12e8779ada7b5071f9c2311501",
+      "vout": 1,
+      "valueKoinu": "700000000",
+      "scriptPubKey": "76a914f1ab735839c29e3a02c29b3cbafc2bb442743b8d88ac",
+      "prevTxHex": "0100000001278d9c4666ca3aa3a03cea2c28263999fae43d4378d9a9f3b6b9a05bedb4e739000000000151ffffffff02010000000000000001510027b929000000001976a914f1ab735839c29e3a02c29b3cbafc2bb442743b8d88ac00000000"
+    }
+  ],
+  "note": "UNSIGNED transaction exported by the DogeJS transaction builder. Sign it in your own wallet or with the DogeJS command-line tool, then broadcast the signed result yourself. Not audited."
+}

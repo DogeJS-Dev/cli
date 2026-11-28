@@ -1,0 +1,32 @@
+# dependencies
+node_modules/
+
+# build output (rebuilt by: npm run build)
+dist/
+
+# logs, caches, coverage
+*.log
+npm-debug.log*
+.vite/
+.vitest/
+coverage/
+*.tsbuildinfo
+
+# packed tarballs and local scratch
+*.tgz
+*.tmp
+*.tmp.*
+
+# secrets and local config: never commit these
+.env
+.env.*
+*.pem
+bunny.config.json
+.upload-state.json
+
+# editors and OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

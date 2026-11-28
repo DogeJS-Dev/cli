@@ -1,0 +1,16 @@
+{
+  "format": "dogejs-multisig",
+  "version": 1,
+  "network": "testnet",
+  "m": 2,
+  "n": 3,
+  "publicKeys": [
+    "037557c33cd167e0f021e79a8d9ce6e168ef215e5fa8116b7032958a4840311c55",
+    "02b3f9ecd3c505c1cdf2093b0a8d39822513a82fb185ecb57529ad383936959b32",
+    "031fbda55e1b66adb826e5b09308fbe6e35fdc3ff4255b983d89fc966b97c48ac9"
+  ],
+  "redeemScript": "5221037557c33cd167e0f021e79a8d9ce6e168ef215e5fa8116b7032958a4840311c552102b3f9ecd3c505c1cdf2093b0a8d39822513a82fb185ecb57529ad383936959b3221031fbda55e1b66adb826e5b09308fbe6e35fdc3ff4255b983d89fc966b97c48ac953ae",
+  "scriptPubKey": "a914eb8f1a8388842b6cc1414c3574f6b70770dd39fe87",
+  "address": "2NEikDNfpVg2FF1uqnCxpUgmmWjh1oLFEwm",
+  "checksum": "sha256:11045b544a435bef75e77f68502ccff5073eba1f067ddfe0c05abf37afa815c0"
+}

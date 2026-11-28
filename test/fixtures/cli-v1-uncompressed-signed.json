@@ -1,0 +1,38 @@
+{
+  "format": "dogejs-tx",
+  "version": 1,
+  "network": "testnet",
+  "state": "signed",
+  "created": "2026-11-26T12:00:00.000Z",
+  "tx": "010000000198b72b811e569ecb7f424ab246ff31bc43839a8a96bdfb9851ce07e89a9ff2df010000008b483045022100c8c57c20d8fae0958cd6a1adf921413606de6100fe299f71d188bb1e8b1978c0022060898f1b0ca3af80f6050c5920fd947572f4881a05d3a279b087fc304d3ddd83014104fc554706cf28122215ca5796f1fe9335351c673e8b89c9902c47ae9b7211ffcfebf974370158b9f33470318de872cbe67f0d9d7ef246be5b5385abe6c37445f0ffffffff020084d717000000001976a91466d0cb7b78367585202db5b8f035d59122c73bfc88ac30f1f105000000001976a914f1ab735839c29e3a02c29b3cbafc2bb442743b8d88ac00000000",
+  "prevouts": [
+    {
+      "txid": "dff29f9ae807ce5198fbbd968a9a8343bc31ff46b24a427fcb9e561e812bb798",
+      "vout": 1,
+      "valueKoinu": "500000000",
+      "script": "76a914426acbcb73dca74eec53b6101395f2f6503e0c1c88ac",
+      "prevTx": "01000000011a15604cd27b6c3870de3d529c7ceb45ebb83a1df1cb2b22d90075fa10579e6d000000000151ffffffff02010000000000000001510065cd1d000000001976a914426acbcb73dca74eec53b6101395f2f6503e0c1c88ac00000000"
+    }
+  ],
+  "signers": [],
+  "summary": {
+    "inputTotalKoinu": "500000000",
+    "outputs": [
+      {
+        "address": "ndZoKA9n1vca8CX3GfffswxWJ1vfKpy1wM",
+        "valueKoinu": "400000000",
+        "change": false
+      },
+      {
+        "address": "nrDzW6Yct2qRTzPfNgWwQhWvfrtHczv7mD",
+        "valueKoinu": "99742000",
+        "change": true
+      }
+    ],
+    "totalSentKoinu": "400000000",
+    "feeKoinu": "258000",
+    "feeRateKoinuPerKb": "1000000",
+    "estimatedSize": 258
+  },
+  "checksum": "sha256:fedb6f7d252c060efb6d775f7b0e07502ae1d008d6a3a42af972c7e464282c63"
+}

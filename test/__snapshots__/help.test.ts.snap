@@ -1,0 +1,739 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`--help > dogejs address check --help 1`] = `
+"dogejs address check: Check an address: checksum, type and network. Exit 0 if valid, 1 if not.
+
+Usage: dogejs address check ADDRESS [--network NAME] [--json]
+
+Options:
+  --network NAME  Require this network (mainnet, testnet or regtest). Without it any network is accepted and reported.
+  --json          Machine-readable JSON on stdout (errors too). Warnings stay on stderr.
+  --no-color      No colour. Colour is also off when NO_COLOR is set, when output is piped, or when TERM is "dumb".
+  --ascii         Plain ASCII symbols and box lines (the default whenever output is piped).
+  --help          Show this help.
+
+Examples:
+  dogejs address check nXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX --network testnet
+"
+`;
+
+exports[`--help > dogejs balance --help 1`] = `
+"dogejs balance: Show confirmed and unconfirmed balance of addresses, from your own indexer.
+
+Usage: dogejs balance ADDRESS... --esplora URL [--network NAME] [--json]
+
+Options:
+  --network NAME        testnet (default), mainnet or regtest. Mainnet needs this flag explicitly.
+  --esplora URL         Base URL of your own Esplora-style indexer (for example electrs-doge). There is no default.
+  --rpc URL             URL of your own Dogecoin Core node. There is no default. Core has no address index.
+  --rpc-auth-env NAME   Name of an environment variable holding "user:password" for --rpc.
+  --rpc-auth-file PATH  File holding "user:password" for --rpc (permissions are checked).
+  --json                Machine-readable JSON on stdout (errors too). Warnings stay on stderr.
+  --no-color            No colour. Colour is also off when NO_COLOR is set, when output is piped, or when TERM is "dumb".
+  --ascii               Plain ASCII symbols and box lines (the default whenever output is piped).
+  --help                Show this help.
+
+The balance is the sum of the unspent outputs the indexer reports. It is only as honest as that indexer.
+
+Examples:
+  dogejs balance nXXXX --esplora https://your-indexer.example
+"
+`;
+
+exports[`--help > dogejs broadcast --help 1`] = `
+"dogejs broadcast: Check a fully signed transaction file and, with --broadcast, send it through your own backend.
+
+Usage: dogejs broadcast FILE [--broadcast] (--esplora URL | --rpc URL) [--yes-mainnet]
+
+Options:
+  --esplora URL         Base URL of your own Esplora-style indexer (for example electrs-doge). There is no default.
+  --rpc URL             URL of your own Dogecoin Core node. There is no default. Core has no address index.
+  --rpc-auth-env NAME   Name of an environment variable holding "user:password" for --rpc.
+  --rpc-auth-file PATH  File holding "user:password" for --rpc (permissions are checked).
+  --network NAME        Refuse unless the file is for this network (the network normally comes from the file).
+  --fee-rate DOGE/kB    The fee rate you expect (default 0.01). The fee check compares the file against it; what the file says about its own rate is not trusted.
+  --override-fee-guard  DANGEROUS: carry on although the fee check failed (fee far above what this size needs, or below the relay minimum). Only after you checked the fee yourself.
+  --broadcast           Actually send it. Without this flag the command only checks the file and prints the summary (a dry run).
+  --yes-mainnet         For scripts: skip the typed mainnet confirmation (the network comes from the file).
+  --json                Machine-readable JSON on stdout (errors too). Warnings stay on stderr.
+  --no-color            No colour. Colour is also off when NO_COLOR is set, when output is piped, or when TERM is "dumb".
+  --ascii               Plain ASCII symbols and box lines (the default whenever output is piped).
+  --help                Show this help.
+
+The file must be fully signed. Its signatures, input values, fee and standardness are re-checked here, with the same fee guards the builder uses, even for a file this program did not build. A file that fails is refused; --override-fee-guard lifts only that fee check.
+
+The server must be on the same network as the file. Its genesis block is checked before anything is sent.
+
+Before sending, each input is looked up: if the server says it is already spent by another transaction, nothing is sent.
+
+If the node already knows the transaction, that is reported as success: the same transaction cannot be paid twice.
+
+Examples:
+  dogejs broadcast signed.json --esplora https://your-indexer.example
+  dogejs broadcast signed.json --esplora https://your-indexer.example --broadcast
+"
+`;
+
+exports[`--help > dogejs build --help 1`] = `
+"dogejs build: Build an UNSIGNED transaction file from your indexer data (run this on the online machine).
+
+Usage: dogejs build --from ADDRESS... --to ADDRESS:AMOUNT... --esplora URL [--change ADDRESS] [--subtract-fee] [--out FILE]
+
+Options:
+  --network NAME        testnet (default), mainnet or regtest. Mainnet needs this flag explicitly.
+  --yes-mainnet         For scripts: skip the typed mainnet confirmation. The summary is still printed.
+  --esplora URL         Base URL of your own Esplora-style indexer (for example electrs-doge). There is no default.
+  --rpc URL             URL of your own Dogecoin Core node. There is no default. Core has no address index.
+  --rpc-auth-env NAME   Name of an environment variable holding "user:password" for --rpc.
+  --rpc-auth-file PATH  File holding "user:password" for --rpc (permissions are checked).
+  --from ADDRESS        Address to spend from (P2PKH, or the P2SH address of a --descriptor). Commas allowed. May be repeated.
+  --to ADDRESS:AMOUNT   A payment. The amount is a decimal DOGE string such as 12.5. May be repeated.
+  --change ADDRESS      Change address (default: the only --from address).
+  --descriptor PATH     Multisig descriptor file for a P2SH --from address. May be repeated.
+  --fee-rate DOGE/kB    Fee rate as a decimal string (default 0.01). Core's fee guards always apply and cannot be turned off here.
+  --allow-unconfirmed   Also spend unconfirmed outputs (default: confirmed only).
+  --subtract-fee        Take the fee out of the --to amounts (split equally) instead of adding it on top. Recipients then receive LESS than the amounts you typed; the summary shows each share.
+  --uncompressed-keys   The keys behind the P2PKH --from addresses are uncompressed (affects the size estimate only).
+  --out PATH            Output file (default: a timestamped name in the current directory).
+  --force               Overwrite an existing output file. Without it, existing files are never touched.
+  --psbt PATH           Also write the result as a PSBT (BIP174, base64) to PATH, for other wallets and hardware-wallet tools.
+  --json                Machine-readable JSON on stdout (errors too). Warnings stay on stderr.
+  --no-color            No colour. Colour is also off when NO_COLOR is set, when output is piped, or when TERM is "dumb".
+  --ascii               Plain ASCII symbols and box lines (the default whenever output is piped).
+  --help                Show this help.
+
+Nothing is signed or sent. The file holds the unsigned transaction and the previous transactions of every input, so that "dogejs sign" can run offline and check every input value.
+
+Every input is fetched with its full previous transaction and verified by txid, value and script (requirePrevTx): a lying indexer cannot make you overpay the fee unnoticed.
+
+Who pays the fee: by default you do, on top of the amounts. With --subtract-fee the recipients pay it, equally, out of the amounts you typed (the lowest-numbered output also pays any odd koinu). The summary says which mode was used.
+
+The file is written as DogeJS transaction file version 2, the format shared with the browser tools.
+
+Examples:
+  dogejs build --from nXXXX --to nYYYY:5 --esplora https://your-indexer.example --out unsigned.json
+"
+`;
+
+exports[`--help > dogejs decode --help 1`] = `
+"dogejs decode: Pretty-print a transaction: raw hex, a file containing hex, "-" for stdin, or a DogeJS transaction file.
+
+Usage: dogejs decode (HEX | FILE | -) [--network NAME] [--json]
+
+Options:
+  --network NAME      testnet (default), mainnet or regtest. Mainnet needs this flag explicitly.
+  --fee-rate DOGE/kB  The fee rate you expect (default 0.01). The fee check compares the file against it; what the file says about its own rate is not trusted.
+  --json              Machine-readable JSON on stdout (errors too). Warnings stay on stderr.
+  --no-color          No colour. Colour is also off when NO_COLOR is set, when output is piped, or when TERM is "dumb".
+  --ascii             Plain ASCII symbols and box lines (the default whenever output is piped).
+  --help              Show this help.
+
+For a DogeJS transaction file (any version, including the browser tools' files) the network comes from the file, input values and the fee are shown (authenticated by the previous transactions when the file has them), signatures are checked, and the fee is re-checked against the same guards the builder uses. Multisig inputs say which keys have signed and how many more are needed.
+
+For raw hex the previous outputs are unknown: addresses are shown for --network (default testnet), and there is no fee and no fee check.
+
+decode only reports. It never refuses because of the fee; "sign" and "broadcast" do.
+
+Examples:
+  dogejs decode signed.json
+  dogejs decode 0100000001...
+"
+`;
+
+exports[`--help > dogejs key address --help 1`] = `
+"dogejs key address: Show addresses for a key, seed phrase, extended key or public key. Never prints secrets.
+
+Usage: dogejs key address (--key-file PATH | --key-env NAME | --key-prompt | --xpub XPUB | --pubkey HEX) [options]
+
+Options:
+  --network NAME         testnet (default), mainnet or regtest. Mainnet needs this flag explicitly.
+  --key-file PATH        File with a WIF (one per line), a seed phrase or an extended private key. Keep it mode 0600.
+  --key-env NAME         Name of an environment variable that holds the same.
+  --key-prompt           Type or paste the secret at a hidden prompt.
+  --passphrase-env NAME  Environment variable holding a BIP39 passphrase (seed phrases only).
+  --account N            HD account number (default 0).
+  --coin-type N          Override the BIP44 coin type (default 3 on mainnet, 1 on testnet and regtest).
+  --xpub XPUB            An extended PUBLIC key (not secret, so it may be on the command line).
+  --pubkey HEX           A public key in hex.
+  --path PATH            Seed/extended key: one absolute path such as m/44'/1'/0'/0/0 (replaces account, change, from and count).
+  --change 0|1           External (0, default) or change (1) chain.
+  --from N               First address index (default 0).
+  --count N              How many addresses (default 5).
+  --json                 Machine-readable JSON on stdout (errors too). Warnings stay on stderr.
+  --no-color             No colour. Colour is also off when NO_COLOR is set, when output is piped, or when TERM is "dumb".
+  --ascii                Plain ASCII symbols and box lines (the default whenever output is piped).
+  --help                 Show this help.
+
+Seed phrases and extended private keys derive BIP44 paths: m/44'/3'/account'/change/index on mainnet, coin type 1 on testnet and regtest (override with --coin-type).
+
+Examples:
+  dogejs key address --key-file seed.txt --count 3
+  dogejs key address --xpub tpub... --count 5
+"
+`;
+
+exports[`--help > dogejs key new --help 1`] = `
+"dogejs key new: Create a random key (WIF) or a seed phrase and save it to a file with mode 0600.
+
+Usage: dogejs key new [--seed-phrase] [--words 12|24] [--out PATH] [--force] [--network NAME] [--json]
+
+Options:
+  --network NAME  testnet (default), mainnet or regtest. Mainnet needs this flag explicitly.
+  --seed-phrase   Create a BIP39 seed phrase (24 words by default) instead of a single key.
+  --words 12|24   Seed phrase length with --seed-phrase (default 24).
+  --out PATH      Output file (default: a timestamped name in the current directory).
+  --force         Overwrite an existing output file. Without it, existing files are never touched.
+  --json          Machine-readable JSON on stdout (errors too). Warnings stay on stderr.
+  --no-color      No colour. Colour is also off when NO_COLOR is set, when output is piped, or when TERM is "dumb".
+  --ascii         Plain ASCII symbols and box lines (the default whenever output is piped).
+  --help          Show this help.
+
+The secret is written only to the file. It is never printed. Back the file up somewhere safe: nobody can recover it for you.
+
+Testnet is the default network. A mainnet key needs --network mainnet.
+
+Examples:
+  dogejs key new --out wallet-key.txt
+  dogejs key new --seed-phrase --out seed.txt
+"
+`;
+
+exports[`--help > dogejs message sign --help 1`] = `
+"dogejs message sign: Sign a message like Dogecoin Core signmessagewithprivkey. Prints the base64 signature.
+
+Usage: dogejs message sign (--key-file PATH | --key-env NAME | --key-prompt) (--message TEXT | --message-file PATH) [options]
+
+Options:
+  --network NAME         testnet (default), mainnet or regtest. Mainnet needs this flag explicitly.
+  --key-file PATH        File with a WIF (one per line), a seed phrase or an extended private key. Keep it mode 0600.
+  --key-env NAME         Name of an environment variable that holds the same.
+  --key-prompt           Type or paste the secret at a hidden prompt.
+  --passphrase-env NAME  Environment variable holding a BIP39 passphrase (seed phrases only).
+  --account N            HD account number (default 0).
+  --coin-type N          Override the BIP44 coin type (default 3 on mainnet, 1 on testnet and regtest).
+  --index N              Seed phrase or extended key: sign with the key at m/44'/coin'/account'/0/N (default 0).
+  --message TEXT         The message (UTF-8). Not a secret, so it may be on the command line.
+  --message-file PATH    Read the message from a file (read exactly, trailing newline included).
+  --json                 Machine-readable JSON on stdout (errors too). Warnings stay on stderr.
+  --no-color             No colour. Colour is also off when NO_COLOR is set, when output is piped, or when TERM is "dumb".
+  --ascii                Plain ASCII symbols and box lines (the default whenever output is piped).
+  --help                 Show this help.
+
+The key is a single WIF, a seed phrase or an extended private key, read from a file, an environment variable or a hidden prompt.
+
+Examples:
+  dogejs message sign --key-file key.txt --message "hello"
+"
+`;
+
+exports[`--help > dogejs message verify --help 1`] = `
+"dogejs message verify: Verify a signed message like Dogecoin Core verifymessage. Exit 0 if valid, 1 if not.
+
+Usage: dogejs message verify --address ADDRESS --signature BASE64 (--message TEXT | --message-file PATH) [--network NAME]
+
+Options:
+  --network NAME       Require this network. Without it the address network is detected.
+  --address ADDRESS    The P2PKH address that should have signed.
+  --signature BASE64   The signature (65 bytes, base64).
+  --message TEXT       The message (UTF-8). Not a secret, so it may be on the command line.
+  --message-file PATH  Read the message from a file (read exactly, trailing newline included).
+  --json               Machine-readable JSON on stdout (errors too). Warnings stay on stderr.
+  --no-color           No colour. Colour is also off when NO_COLOR is set, when output is piped, or when TERM is "dumb".
+  --ascii              Plain ASCII symbols and box lines (the default whenever output is piped).
+  --help               Show this help.
+
+Examples:
+  dogejs message verify --address nXXXX --signature BASE64 --message "hello"
+"
+`;
+
+exports[`--help > dogejs multisig combine --help 1`] = `
+"dogejs multisig combine: Merge the signatures from several copies of the same transaction file.
+
+Usage: dogejs multisig combine FILE FILE... [--out FILE]
+
+Options:
+  --network NAME        Refuse unless the file is for this network (the network normally comes from the file).
+  --fee-rate DOGE/kB    The fee rate you expect (default 0.01). The fee check compares the file against it; what the file says about its own rate is not trusted.
+  --override-fee-guard  DANGEROUS: carry on although the fee check failed (fee far above what this size needs, or below the relay minimum). Only after you checked the fee yourself.
+  --out PATH            Output file (default: a timestamped name in the current directory).
+  --force               Overwrite an existing output file. Without it, existing files are never touched.
+  --psbt PATH           Also write the result as a PSBT (BIP174, base64) to PATH, for other wallets and hardware-wallet tools.
+  --json                Machine-readable JSON on stdout (errors too). Warnings stay on stderr.
+  --no-color            No colour. Colour is also off when NO_COLOR is set, when output is piped, or when TERM is "dumb".
+  --ascii               Plain ASCII symbols and box lines (the default whenever output is piped).
+  --help                Show this help.
+
+All files must describe the same unsigned transaction. No key is needed. The files may be any DogeJS version; the result is version 2.
+
+Examples:
+  dogejs multisig combine step-a.json step-b.json --out combined.json
+"
+`;
+
+exports[`--help > dogejs multisig create --help 1`] = `
+"dogejs multisig create: Make an m-of-n multisig: redeem script and P2SH address from public keys, saved to a descriptor file.
+
+Usage: dogejs multisig create --m N --pubkey HEX --pubkey HEX ... [--sort] [--out FILE] [--network NAME]
+
+Options:
+  --network NAME  testnet (default), mainnet or regtest.
+  --m N           Signatures required.
+  --pubkey HEX    Public key in hex (not secret). Commas allowed. Order matters unless --sort is given. May be repeated.
+  --sort          Sort the keys (BIP67 order) so every cosigner gets the same address whatever order they list them in.
+  --out PATH      Output file (default: a timestamped name in the current directory).
+  --force         Overwrite an existing output file. Without it, existing files are never touched.
+  --json          Machine-readable JSON on stdout (errors too). Warnings stay on stderr.
+  --no-color      No colour. Colour is also off when NO_COLOR is set, when output is piped, or when TERM is "dumb".
+  --ascii         Plain ASCII symbols and box lines (the default whenever output is piped).
+  --help          Show this help.
+
+At most 15 keys (a standard P2SH redeem script). Get each cosigner's public key with "dogejs key address".
+
+The descriptor is written as DogeJS multisig descriptor version 2, the format shared with the browser tools. Older descriptors (command-line version 1, browser tools) are read everywhere a descriptor is accepted.
+
+Examples:
+  dogejs multisig create --m 2 --pubkey 02aa... --pubkey 03bb... --pubkey 02cc... --out team.multisig.json
+"
+`;
+
+exports[`--help > dogejs multisig sign --help 1`] = `
+"dogejs multisig sign: Add one cosigner's signature to a transaction file. The file records which keys have signed.
+
+Usage: dogejs multisig sign FILE (--key-file PATH | --key-env NAME | --key-prompt) [--out FILE]
+
+Options:
+  --yes-mainnet          For scripts: skip the typed mainnet confirmation (the network comes from the file).
+  --network NAME         Refuse unless the file is for this network (the network normally comes from the file).
+  --fee-rate DOGE/kB     The fee rate you expect (default 0.01). The fee check compares the file against it; what the file says about its own rate is not trusted.
+  --override-fee-guard   DANGEROUS: carry on although the fee check failed (fee far above what this size needs, or below the relay minimum). Only after you checked the fee yourself.
+  --key-file PATH        File with a WIF (one per line), a seed phrase or an extended private key. Keep it mode 0600.
+  --key-env NAME         Name of an environment variable that holds the same.
+  --key-prompt           Type or paste the secret at a hidden prompt.
+  --passphrase-env NAME  Environment variable holding a BIP39 passphrase (seed phrases only).
+  --account N            HD account number (default 0).
+  --coin-type N          Override the BIP44 coin type (default 3 on mainnet, 1 on testnet and regtest).
+  --gap N                HD wallets: addresses to scan per chain (external and change), default 20.
+  --out PATH             Output file (default: a timestamped name in the current directory).
+  --force                Overwrite an existing output file. Without it, existing files are never touched.
+  --psbt PATH            Also write the result as a PSBT (BIP174, base64) to PATH, for other wallets and hardware-wallet tools.
+  --json                 Machine-readable JSON on stdout (errors too). Warnings stay on stderr.
+  --no-color             No colour. Colour is also off when NO_COLOR is set, when output is piped, or when TERM is "dumb".
+  --ascii                Plain ASCII symbols and box lines (the default whenever output is piped).
+  --help                 Show this help.
+
+Cosigners can sign in any order, one after another, or sign copies of the same file and merge them with "multisig combine".
+
+Examples:
+  dogejs multisig sign unsigned.json --key-file cosigner1.txt --out step1.json
+"
+`;
+
+exports[`--help > dogejs payout --help 1`] = `
+"dogejs payout: Pay many addresses from a CSV. Dry run by default; resumable without ever paying twice.
+
+Usage: dogejs payout --csv FILE (--key-file PATH | ...) --esplora URL [--broadcast] [--report FILE]
+       dogejs payout --resume REPORT.csv [--broadcast] (--esplora URL | --rpc URL)
+
+Options:
+  --network NAME         testnet (default), mainnet or regtest. Mainnet needs this flag explicitly.
+  --yes-mainnet          For scripts: skip the typed mainnet confirmation. The summary is still printed.
+  --esplora URL          Base URL of your own Esplora-style indexer (for example electrs-doge). There is no default.
+  --rpc URL              URL of your own Dogecoin Core node. There is no default. Core has no address index.
+  --rpc-auth-env NAME    Name of an environment variable holding "user:password" for --rpc.
+  --rpc-auth-file PATH   File holding "user:password" for --rpc (permissions are checked).
+  --key-file PATH        File with a WIF (one per line), a seed phrase or an extended private key. Keep it mode 0600.
+  --key-env NAME         Name of an environment variable that holds the same.
+  --key-prompt           Type or paste the secret at a hidden prompt.
+  --passphrase-env NAME  Environment variable holding a BIP39 passphrase (seed phrases only).
+  --account N            HD account number (default 0).
+  --coin-type N          Override the BIP44 coin type (default 3 on mainnet, 1 on testnet and regtest).
+  --gap N                HD wallets: addresses to scan per chain (external and change), default 20.
+  --fee-rate DOGE/kB     Fee rate as a decimal string (default 0.01). Core's fee guards always apply and cannot be turned off here.
+  --allow-unconfirmed    Also spend unconfirmed outputs (default: confirmed only).
+  --csv FILE             Payments: header "address,amount" or "address,amount,label". Amounts are decimal DOGE strings.
+  --report FILE          Result report CSV to create (default: timestamped). The plan goes to FILE.plan.json. Existing files are never overwritten.
+  --resume REPORT        Continue a payout from its report. Re-sends only the transactions already signed in the plan.
+  --allow-duplicates     Allow the same address on several rows (default: refuse).
+  --max-outputs N        Pay at most N addresses per transaction (default: as many as a standard transaction allows).
+  --change ADDRESS       Where change goes (default: the first address of your key).
+  --subtract-fee         Take the fee out of the CSV amounts (split equally inside each transaction) instead of adding it on top. Recipients then receive LESS than the CSV says; the report shows what each receives.
+  --override-fee-guard   DANGEROUS: carry on although the fee check failed (fee far above what this size needs, or below the relay minimum). Only after you checked the fee yourself.
+  --broadcast            Send the transactions. Without it nothing is sent: you get the summary, the signed plan and the report.
+  --json                 Machine-readable JSON on stdout (errors too). Warnings stay on stderr.
+  --no-color             No colour. Colour is also off when NO_COLOR is set, when output is piped, or when TERM is "dumb".
+  --ascii                Plain ASCII symbols and box lines (the default whenever output is piped).
+  --help                 Show this help.
+
+Order of work: the CSV is checked and its totals are shown first, then the transactions are built and signed in memory, then (on mainnet) you confirm, then the plan and report are written, then, only with --broadcast, the transactions are sent.
+
+Safe to repeat: after a crash run the same command with --resume REPORT --broadcast. It checks the chain before sending and never builds a new transaction.
+
+Who pays the fee: by default you do, on top of the CSV amounts. With --subtract-fee the recipients pay it, equally within each transaction, so they receive less than the CSV says; the summary and the report show what each receives. Rows near the minimum output (0.01 DOGE) can make this refuse.
+
+Before a resumed transaction is sent, the fee guards are checked again on the signed transaction in the plan, and its inputs are looked up: if one is already spent by another transaction, that batch is not sent. --override-fee-guard lifts only the fee check.
+
+Exit 6 means some transactions were rejected; the report says which rows are unpaid.
+
+Examples:
+  dogejs payout --csv payouts.csv --key-file key.txt --esplora https://your-indexer.example
+  dogejs payout --resume payout-report.csv --broadcast --esplora https://your-indexer.example
+"
+`;
+
+exports[`--help > dogejs psbt combine --help 1`] = `
+"dogejs psbt combine: Merge several PSBTs of the same transaction (for example copies signed by different cosigners).
+
+Usage: dogejs psbt combine FILE FILE... [--out FILE] [--hex]
+
+Options:
+  --hex       Write the PSBT as hex instead of base64.
+  --out PATH  Output file (default: a timestamped name in the current directory).
+  --force     Overwrite an existing output file. Without it, existing files are never touched.
+  --json      Machine-readable JSON on stdout (errors too). Warnings stay on stderr.
+  --no-color  No colour. Colour is also off when NO_COLOR is set, when output is piped, or when TERM is "dumb".
+  --ascii     Plain ASCII symbols and box lines (the default whenever output is piped).
+  --help      Show this help.
+
+All PSBTs must be for the same unsigned transaction. If two of them hold different values for the same field, nothing is written.
+
+Examples:
+  dogejs psbt combine a.psbt.txt b.psbt.txt --out combined.psbt.txt
+"
+`;
+
+exports[`--help > dogejs psbt convert --help 1`] = `
+"dogejs psbt convert: Convert between a PSBT and a DogeJS transaction file, either way (the direction comes from the input).
+
+Usage: dogejs psbt convert FILE [--network NAME] [--out FILE] [--hex]
+
+Options:
+  --network NAME  Refuse unless the file is for this network (the network normally comes from the file).
+  --hex           Write the PSBT as hex instead of base64.
+  --out PATH      Output file (default: a timestamped name in the current directory).
+  --force         Overwrite an existing output file. Without it, existing files are never touched.
+  --json          Machine-readable JSON on stdout (errors too). Warnings stay on stderr.
+  --no-color      No colour. Colour is also off when NO_COLOR is set, when output is piped, or when TERM is "dumb".
+  --ascii         Plain ASCII symbols and box lines (the default whenever output is piped).
+  --help          Show this help.
+
+PSBT to transaction file: every input needs its previous transaction. A PSBT from another wallet may not say its network: pass --network then.
+
+What a transaction file cannot hold (BIP32 derivations, extended keys, sighash type fields, unknown records) is listed as a warning and left out.
+
+A finalized PSBT gives a signed transaction file, ready for "dogejs broadcast".
+
+Examples:
+  dogejs psbt convert signed.psbt.txt --out signed.json
+  dogejs psbt convert unsigned.json --out unsigned.psbt.txt
+"
+`;
+
+exports[`--help > dogejs psbt create --help 1`] = `
+"dogejs psbt create: Turn a DogeJS transaction file into a PSBT (BIP174) for other wallets and hardware-wallet tools.
+
+Usage: dogejs psbt create FILE [--descriptor FILE ...] [--out FILE] [--hex]
+
+Options:
+  --network NAME     Refuse unless the file is for this network (the network normally comes from the file).
+  --descriptor FILE  Multisig descriptor: its redeem script is added to the inputs and outputs (change) that use its address. May be repeated.
+  --hex              Write the PSBT as hex instead of base64.
+  --out PATH         Output file (default: a timestamped name in the current directory).
+  --force            Overwrite an existing output file. Without it, existing files are never touched.
+  --json             Machine-readable JSON on stdout (errors too). Warnings stay on stderr.
+  --no-color         No colour. Colour is also off when NO_COLOR is set, when output is piped, or when TERM is "dumb".
+  --ascii            Plain ASCII symbols and box lines (the default whenever output is piped).
+  --help             Show this help.
+
+Nothing is lost: the network, change output, fee rate, note and creation time travel in "dogejs" proprietary records that other software keeps but ignores. Signatures in the file become partial signatures.
+
+Every input must carry its previous transaction, as for signing: a PSBT signer needs it to check the value it signs for.
+
+The PSBT is written as base64 text (or hex with --hex). Reverse it with "dogejs psbt convert".
+
+Examples:
+  dogejs psbt create unsigned.json --out unsigned.psbt.txt
+"
+`;
+
+exports[`--help > dogejs psbt extract --help 1`] = `
+"dogejs psbt extract: Get the signed network transaction (hex) out of a finalized PSBT, after checking it and its fee.
+
+Usage: dogejs psbt extract FILE [--network NAME] [--out FILE] [--json]
+
+Options:
+  --network NAME        The network, when the PSBT does not say (it must agree if it does).
+  --fee-rate DOGE/kB    The fee rate you expect (default 0.01). The fee check compares the file against it; what the file says about its own rate is not trusted.
+  --override-fee-guard  DANGEROUS: carry on although the fee check failed (fee far above what this size needs, or below the relay minimum). Only after you checked the fee yourself.
+  --json                Machine-readable JSON on stdout (errors too). Warnings stay on stderr.
+  --out PATH            Output file (default: a timestamped name in the current directory).
+  --force               Overwrite an existing output file. Without it, existing files are never touched.
+  --json                Machine-readable JSON on stdout (errors too). Warnings stay on stderr.
+  --no-color            No colour. Colour is also off when NO_COLOR is set, when output is piped, or when TERM is "dumb".
+  --ascii               Plain ASCII symbols and box lines (the default whenever output is piped).
+  --help                Show this help.
+
+Every signature is verified and the fee re-checked. The hex is printed, or written to --out.
+
+To send it with this tool, run "dogejs psbt convert" on the finalized PSBT and then "dogejs broadcast" on the transaction file.
+"
+`;
+
+exports[`--help > dogejs psbt finalize --help 1`] = `
+"dogejs psbt finalize: Build the final scriptSigs of every input that has enough valid signatures.
+
+Usage: dogejs psbt finalize FILE [--out FILE] [--hex]
+
+Options:
+  --hex       Write the PSBT as hex instead of base64.
+  --out PATH  Output file (default: a timestamped name in the current directory).
+  --force     Overwrite an existing output file. Without it, existing files are never touched.
+  --json      Machine-readable JSON on stdout (errors too). Warnings stay on stderr.
+  --no-color  No colour. Colour is also off when NO_COLOR is set, when output is piped, or when TERM is "dumb".
+  --ascii     Plain ASCII symbols and box lines (the default whenever output is piped).
+  --help      Show this help.
+
+Each signature is verified first. Inputs without enough valid signatures are left as they are and listed.
+
+Examples:
+  dogejs psbt finalize signed.psbt.txt --out final.psbt.txt
+"
+`;
+
+exports[`--help > dogejs psbt inspect --help 1`] = `
+"dogejs psbt inspect: Show what a PSBT does: inputs and their values, outputs and addresses, fee, signatures. No key needed.
+
+Usage: dogejs psbt inspect FILE [--network NAME] [--json]
+
+Options:
+  --network NAME  Network for the addresses, when the PSBT does not say (it must agree if it does).
+  --json          Machine-readable JSON on stdout (errors too). Warnings stay on stderr.
+  --json          Machine-readable JSON on stdout (errors too). Warnings stay on stderr.
+  --no-color      No colour. Colour is also off when NO_COLOR is set, when output is piped, or when TERM is "dumb".
+  --ascii         Plain ASCII symbols and box lines (the default whenever output is piped).
+  --help          Show this help.
+
+Values come from the previous transactions inside the PSBT. An input without one has an unknown value, and the fee is then unknown too.
+
+SegWit fields are refused: Dogecoin has no SegWit.
+"
+`;
+
+exports[`--help > dogejs psbt sign --help 1`] = `
+"dogejs psbt sign: Sign a PSBT (run this on the offline machine). The fee is checked and the summary shown before any key is read.
+
+Usage: dogejs psbt sign FILE (--key-file PATH | --key-env NAME | --key-prompt) [--out FILE] [--network NAME] [--yes-mainnet]
+
+Options:
+  --yes-mainnet          For scripts: skip the typed mainnet confirmation.
+  --network NAME         The network, when the PSBT does not say (it must agree if it does).
+  --fee-rate DOGE/kB     The fee rate you expect (default 0.01). The fee check compares the file against it; what the file says about its own rate is not trusted.
+  --override-fee-guard   DANGEROUS: carry on although the fee check failed (fee far above what this size needs, or below the relay minimum). Only after you checked the fee yourself.
+  --key-file PATH        File with a WIF (one per line), a seed phrase or an extended private key. Keep it mode 0600.
+  --key-env NAME         Name of an environment variable that holds the same.
+  --key-prompt           Type or paste the secret at a hidden prompt.
+  --passphrase-env NAME  Environment variable holding a BIP39 passphrase (seed phrases only).
+  --account N            HD account number (default 0).
+  --coin-type N          Override the BIP44 coin type (default 3 on mainnet, 1 on testnet and regtest).
+  --gap N                HD wallets: addresses to scan per chain (external and change), default 20.
+  --hex                  Write the PSBT as hex instead of base64.
+  --out PATH             Output file (default: a timestamped name in the current directory).
+  --force                Overwrite an existing output file. Without it, existing files are never touched.
+  --json                 Machine-readable JSON on stdout (errors too). Warnings stay on stderr.
+  --no-color             No colour. Colour is also off when NO_COLOR is set, when output is piped, or when TERM is "dumb".
+  --ascii                Plain ASCII symbols and box lines (the default whenever output is piped).
+  --help                 Show this help.
+
+Every input must carry its full previous transaction, whose txid must match what the input spends. The values and the fee are taken from those transactions only, never from anything else in the PSBT.
+
+Signs P2PKH inputs and P2SH multisig inputs that the keys belong to. Signatures are deterministic, identical to "dogejs sign".
+
+Signatures are added as partial signatures; run "dogejs psbt finalize" when enough are collected.
+
+Examples:
+  dogejs psbt sign unsigned.psbt.txt --key-file key.txt --out signed.psbt.txt
+"
+`;
+
+exports[`--help > dogejs sign --help 1`] = `
+"dogejs sign: Sign a transaction file (run this on the offline machine). Reads keys from a file, the environment or a hidden prompt.
+
+Usage: dogejs sign FILE (--key-file PATH | --key-env NAME | --key-prompt) [--out FILE] [--yes-mainnet]
+
+Options:
+  --yes-mainnet          For scripts: skip the typed mainnet confirmation (the network comes from the file).
+  --network NAME         Refuse unless the file is for this network (the network normally comes from the file).
+  --fee-rate DOGE/kB     The fee rate you expect (default 0.01). The fee check compares the file against it; what the file says about its own rate is not trusted.
+  --override-fee-guard   DANGEROUS: carry on although the fee check failed (fee far above what this size needs, or below the relay minimum). Only after you checked the fee yourself.
+  --key-file PATH        File with a WIF (one per line), a seed phrase or an extended private key. Keep it mode 0600.
+  --key-env NAME         Name of an environment variable that holds the same.
+  --key-prompt           Type or paste the secret at a hidden prompt.
+  --passphrase-env NAME  Environment variable holding a BIP39 passphrase (seed phrases only).
+  --account N            HD account number (default 0).
+  --coin-type N          Override the BIP44 coin type (default 3 on mainnet, 1 on testnet and regtest).
+  --gap N                HD wallets: addresses to scan per chain (external and change), default 20.
+  --out PATH             Output file (default: a timestamped name in the current directory).
+  --force                Overwrite an existing output file. Without it, existing files are never touched.
+  --psbt PATH            Also write the result as a PSBT (BIP174, base64) to PATH, for other wallets and hardware-wallet tools.
+  --json                 Machine-readable JSON on stdout (errors too). Warnings stay on stderr.
+  --no-color             No colour. Colour is also off when NO_COLOR is set, when output is piped, or when TERM is "dumb".
+  --ascii                Plain ASCII symbols and box lines (the default whenever output is piped).
+  --help                 Show this help.
+
+The summary is computed from the transaction and its previous transactions, never copied from the file text. Read it before you sign.
+
+The input file is checked strictly (format, checksum, every input value against its previous transaction) and is never modified. The signed copy goes to --out (default: FILE with .signed.json).
+
+The fee is re-checked here against the same guards the builder uses, even for files this program did not build (for example from the browser tools). A file that fails is refused before any key is read.
+
+Any DogeJS transaction file is accepted (version 2, and the older command-line and browser-tools versions). The result is always written as version 2.
+
+Examples:
+  dogejs sign unsigned.json --key-file key.txt --out signed.json
+"
+`;
+
+exports[`--help > dogejs sweep --help 1`] = `
+"dogejs sweep: Send everything from one or more keys to one destination. The destination pays the fee. Dry run by default.
+
+Usage: dogejs sweep --to ADDRESS (--key-file PATH | --key-env NAME | --key-prompt) --esplora URL [--broadcast] [--out FILE]
+
+Options:
+  --network NAME         testnet (default), mainnet or regtest. Mainnet needs this flag explicitly.
+  --yes-mainnet          For scripts: skip the typed mainnet confirmation. The summary is still printed.
+  --esplora URL          Base URL of your own Esplora-style indexer (for example electrs-doge). There is no default.
+  --rpc URL              URL of your own Dogecoin Core node. There is no default. Core has no address index.
+  --rpc-auth-env NAME    Name of an environment variable holding "user:password" for --rpc.
+  --rpc-auth-file PATH   File holding "user:password" for --rpc (permissions are checked).
+  --key-file PATH        File with a WIF (one per line), a seed phrase or an extended private key. Keep it mode 0600.
+  --key-env NAME         Name of an environment variable that holds the same.
+  --key-prompt           Type or paste the secret at a hidden prompt.
+  --passphrase-env NAME  Environment variable holding a BIP39 passphrase (seed phrases only).
+  --account N            HD account number (default 0).
+  --coin-type N          Override the BIP44 coin type (default 3 on mainnet, 1 on testnet and regtest).
+  --gap N                HD wallets: addresses to scan per chain (external and change), default 20.
+  --fee-rate DOGE/kB     Fee rate as a decimal string (default 0.01). Core's fee guards always apply and cannot be turned off here.
+  --allow-unconfirmed    Also spend unconfirmed outputs (default: confirmed only).
+  --to ADDRESS           Destination address.
+  --max-inputs N         Spend at most N outputs per transaction (default: as many as fit in a standard transaction).
+  --broadcast            Send the signed transactions. Without it they are only written to files.
+  --out PATH             Output file (default: a timestamped name in the current directory).
+  --force                Overwrite an existing output file. Without it, existing files are never touched.
+  --json                 Machine-readable JSON on stdout (errors too). Warnings stay on stderr.
+  --no-color             No colour. Colour is also off when NO_COLOR is set, when output is piped, or when TERM is "dumb".
+  --ascii                Plain ASCII symbols and box lines (the default whenever output is piped).
+  --help                 Show this help.
+
+Who pays the fee: the destination. It receives the total of the inputs minus the fee (the sweep mode of @dogejs/core: one output, no change, every output spent).
+
+Spends every spendable output of every key. If they do not fit one standard transaction there are several; they are independent, so a repeated sweep only ever picks up what is left.
+
+Unconfirmed outputs are skipped unless you pass --allow-unconfirmed.
+
+Examples:
+  dogejs sweep --to nXXXX --key-file old-key.txt --esplora https://your-indexer.example --out sweep.json
+"
+`;
+
+exports[`--help > dogejs utxos --help 1`] = `
+"dogejs utxos: List the unspent outputs of addresses, from your own indexer.
+
+Usage: dogejs utxos ADDRESS... --esplora URL [--network NAME] [--json]
+
+Options:
+  --network NAME        testnet (default), mainnet or regtest. Mainnet needs this flag explicitly.
+  --esplora URL         Base URL of your own Esplora-style indexer (for example electrs-doge). There is no default.
+  --rpc URL             URL of your own Dogecoin Core node. There is no default. Core has no address index.
+  --rpc-auth-env NAME   Name of an environment variable holding "user:password" for --rpc.
+  --rpc-auth-file PATH  File holding "user:password" for --rpc (permissions are checked).
+  --json                Machine-readable JSON on stdout (errors too). Warnings stay on stderr.
+  --no-color            No colour. Colour is also off when NO_COLOR is set, when output is piped, or when TERM is "dumb".
+  --ascii               Plain ASCII symbols and box lines (the default whenever output is piped).
+  --help                Show this help.
+
+Examples:
+  dogejs utxos nXXXX --esplora https://your-indexer.example
+"
+`;
+
+exports[`--help > dogejs watch --help 1`] = `
+"dogejs watch: Wait for a payment to an address, or follow a payment you sent (--txid). Exits 0 when confirmed, 5 on timeout.
+
+Usage: dogejs watch ADDRESS --esplora URL [--amount DOGE] [--confirmations N] [--timeout SECONDS]
+       dogejs watch --txid TXID (--esplora URL | --rpc URL) [--confirmations N] [--timeout SECONDS]
+
+Options:
+  --network NAME        testnet (default), mainnet or regtest. Mainnet needs this flag explicitly.
+  --esplora URL         Base URL of your own Esplora-style indexer (for example electrs-doge). There is no default.
+  --rpc URL             URL of your own Dogecoin Core node. There is no default. Core has no address index.
+  --rpc-auth-env NAME   Name of an environment variable holding "user:password" for --rpc.
+  --rpc-auth-file PATH  File holding "user:password" for --rpc (permissions are checked).
+  --txid TXID           Follow one transaction you sent (for example after "dogejs broadcast") instead of waiting for a payment to an address.
+  --amount DOGE         Address mode: total to wait for, summed over payments (default: any amount, at least 1 koinu).
+  --confirmations N     Confirmations needed (default 1).
+  --timeout SECONDS     Give up after this long (exit 5). Default: wait until you stop it.
+  --poll SECONDS        Seconds between checks (default 15).
+  --since UNIX|all      Address mode: ignore confirmed payments in blocks older than this unix time. Default: the moment you start. "all" counts older ones too.
+  --json                Machine-readable JSON on stdout (errors too). Warnings stay on stderr.
+  --no-color            No colour. Colour is also off when NO_COLOR is set, when output is piped, or when TERM is "dumb".
+  --ascii               Plain ASCII symbols and box lines (the default whenever output is piped).
+  --help                Show this help.
+
+Give an ADDRESS (a payment you expect to receive) or --txid (a payment you sent), not both. --txid works with an Esplora indexer or with Dogecoin Core (--rpc); an address needs an indexer.
+
+On a terminal a status line shows the last check. With --json each event is one JSON object per line, and the last line says how it ended.
+
+This trusts the indexer you point it at. For goods of real value, confirm on your own node as well.
+
+Examples:
+  dogejs watch nXXXX --esplora https://your-indexer.example --amount 10 --confirmations 2 --timeout 900
+  dogejs watch --txid 4f5e...a1 --esplora https://your-indexer.example --confirmations 6
+"
+`;
+
+exports[`--help > top level help is stable 1`] = `
+"dogejs 0.3.1: command-line tools for Dogecoin layer 1
+
+See the README for project status.
+
+Usage: dogejs <command> [options]      dogejs <command> --help
+
+Commands:
+  key new           Create a random key (WIF) or a seed phrase and save it to a file with mode 0600.
+  key address       Show addresses for a key, seed phrase, extended key or public key. Never prints secrets.
+  address check     Check an address: checksum, type and network. Exit 0 if valid, 1 if not.
+  message sign      Sign a message like Dogecoin Core signmessagewithprivkey. Prints the base64 signature.
+  message verify    Verify a signed message like Dogecoin Core verifymessage. Exit 0 if valid, 1 if not.
+  balance           Show confirmed and unconfirmed balance of addresses, from your own indexer.
+  utxos             List the unspent outputs of addresses, from your own indexer.
+  payout            Pay many addresses from a CSV. Dry run by default; resumable without ever paying twice.
+  sweep             Send everything from one or more keys to one destination. The destination pays the fee. Dry run by default.
+  build             Build an UNSIGNED transaction file from your indexer data (run this on the online machine).
+  sign              Sign a transaction file (run this on the offline machine). Reads keys from a file, the environment or a hidden prompt.
+  broadcast         Check a fully signed transaction file and, with --broadcast, send it through your own backend.
+  decode            Pretty-print a transaction: raw hex, a file containing hex, "-" for stdin, or a DogeJS transaction file.
+  multisig create   Make an m-of-n multisig: redeem script and P2SH address from public keys, saved to a descriptor file.
+  multisig sign     Add one cosigner's signature to a transaction file. The file records which keys have signed.
+  multisig combine  Merge the signatures from several copies of the same transaction file.
+  psbt create       Turn a DogeJS transaction file into a PSBT (BIP174) for other wallets and hardware-wallet tools.
+  psbt convert      Convert between a PSBT and a DogeJS transaction file, either way (the direction comes from the input).
+  psbt inspect      Show what a PSBT does: inputs and their values, outputs and addresses, fee, signatures. No key needed.
+  psbt sign         Sign a PSBT (run this on the offline machine). The fee is checked and the summary shown before any key is read.
+  psbt combine      Merge several PSBTs of the same transaction (for example copies signed by different cosigners).
+  psbt finalize     Build the final scriptSigs of every input that has enough valid signatures.
+  psbt extract      Get the signed network transaction (hex) out of a finalized PSBT, after checking it and its fee.
+  watch             Wait for a payment to an address, or follow a payment you sent (--txid). Exits 0 when confirmed, 5 on timeout.
+
+Safety defaults:
+  * The network is testnet. Mainnet needs --network mainnet and a typed confirmation (or --yes-mainnet).
+  * Spending commands are a dry run: nothing is sent unless you pass --broadcast.
+  * Secrets are never read from the command line: use --key-file, --key-env or --key-prompt.
+  * There is no default server: you give your own --esplora or --rpc URL.
+  * The server must be on the network you chose: its genesis block is checked before anything is read or sent.
+  * Files that this program did not build are fee-checked again before they are signed or sent.
+
+Output: colour and symbols appear only on a terminal. Piped output is plain ASCII. NO_COLOR, --no-color and --ascii turn them off.
+
+Exit codes: 0 ok, 1 failed, 2 usage, 3 refused by a safety rule, 4 invalid input file, 5 timeout, 6 partly done.
+"
+`;

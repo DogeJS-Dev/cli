@@ -1,0 +1,45 @@
+{
+  "format": "dogejs-tx",
+  "version": 2,
+  "network": "testnet",
+  "created": "2026-11-26T12:00:00.000Z",
+  "note": "Example: pay B 20 DOGE.",
+  "state": "partial",
+  "unsignedTx": "010000000135331f1552fa7f7d1b8e968438b3dcfb8e7dd5aa31a039d3e919d363511641c60000000000ffffffff0200943577000000001976a914866e9b831819e30e57ae08cd2e5d37ff24cdf1a188acf8accab20000000017a914f5dbad515c619cfc1a5c6262c0fb1a3c1323814f8700000000",
+  "inputs": [
+    {
+      "txid": "c641165163d319e9d339a031aad57d8efbdcb33884968e1b7d7ffa52151f3335",
+      "vout": 0,
+      "valueKoinu": "5000000000",
+      "script": "a914f5dbad515c619cfc1a5c6262c0fb1a3c1323814f87",
+      "redeemScript": "522102ad47b8c5451c86e4c54bf0ed5e4eb2e21046f3b6dca1226652577df2841624cc2102a1904926c635b3e7afd31ae81c95614508611bb9f2d9f2de1d2337e87e04619721026e5fc04999b6d12d7d28a095691cc4b4a3422c8c50f132a4334fd87980d3e81d53ae",
+      "prevTx": "01000000012222222222222222222222222222222222222222222222222222222222222222000000000151ffffffff0100f2052a0100000017a914f5dbad515c619cfc1a5c6262c0fb1a3c1323814f8700000000",
+      "signatures": [
+        {
+          "publicKey": "026e5fc04999b6d12d7d28a095691cc4b4a3422c8c50f132a4334fd87980d3e81d",
+          "signature": "304402206410c46233511b3205dafbb921a5a0023c1235c32f23c0e2e5a89180372a330d02207f2051f52e52c6eb9944d7e3b46ecd8593053ff3ea3a8e8663d654b6954fe19d01"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "inputTotalKoinu": "5000000000",
+    "outputs": [
+      {
+        "address": "ngSyK7oiuh1yG4wHg8F8jhF2f5VR7YKyf8",
+        "valueKoinu": "2000000000",
+        "change": false
+      },
+      {
+        "address": "2NFfChi77NEJcXmTzrNEbZ6JxxtFUfnzpP3",
+        "valueKoinu": "2999627000",
+        "change": true
+      }
+    ],
+    "totalSentKoinu": "2000000000",
+    "feeKoinu": "373000",
+    "feeRateKoinuPerKb": "1000000",
+    "estimatedSize": 373
+  },
+  "checksum": "sha256:f2db1e7f9a082ad9ee6ca6f1f2500ffb3d76a7ca266fc494671f42b2ff62a235"
+}

@@ -1,0 +1,53 @@
+{
+  "format": "dogejs-tx",
+  "version": 1,
+  "network": "testnet",
+  "state": "unsigned",
+  "created": "2026-11-26T12:00:00.000Z",
+  "tx": "010000000207c21b7f6be760e52a6d6672e4755a980368f4458bae004590582c8f28299a500100000000ffffffff03da104d4aa62536f0d76fe37ef76476ea174f2f5bca24efc13291e4ad316a1b0100000000ffffffff0200943577000000001976a914d46deabc2334fab7a5f2646fd4a40e2f37b2650988acd82cb4be0000000017a914eb8f1a8388842b6cc1414c3574f6b70770dd39fe8700000000",
+  "prevouts": [
+    {
+      "txid": "509a29288f2c58904500ae8b45f46803985a75e472666d2ae560e76b7f1bc207",
+      "vout": 1,
+      "valueKoinu": "5000000000",
+      "script": "a914eb8f1a8388842b6cc1414c3574f6b70770dd39fe87",
+      "redeemScript": "5221037557c33cd167e0f021e79a8d9ce6e168ef215e5fa8116b7032958a4840311c552102b3f9ecd3c505c1cdf2093b0a8d39822513a82fb185ecb57529ad383936959b3221031fbda55e1b66adb826e5b09308fbe6e35fdc3ff4255b983d89fc966b97c48ac953ae",
+      "prevTx": "01000000015380422a85c7de3da58dd6958583baf09bcee976bb206121e48e271f57aed381000000000151ffffffff020100000000000000015100f2052a0100000017a914eb8f1a8388842b6cc1414c3574f6b70770dd39fe8700000000"
+    },
+    {
+      "txid": "1b6a31ade49132c1ef24ca5b2f4f17ea7664f77ee36fd7f03625a64a4d10da03",
+      "vout": 1,
+      "valueKoinu": "200000000",
+      "script": "76a914f1ab735839c29e3a02c29b3cbafc2bb442743b8d88ac",
+      "prevTx": "01000000013e65edcc5cae77d1734bfed6d5a5e417f8193508bd6798128575378bc3364721000000000151ffffffff020100000000000000015100c2eb0b000000001976a914f1ab735839c29e3a02c29b3cbafc2bb442743b8d88ac00000000"
+    }
+  ],
+  "signers": [
+    {
+      "input": 0,
+      "m": 2,
+      "n": 3,
+      "keys": []
+    }
+  ],
+  "summary": {
+    "inputTotalKoinu": "5200000000",
+    "outputs": [
+      {
+        "address": "noZPC6rDt4GEsFyVwTQUpYZs5JVM36ooqM",
+        "valueKoinu": "2000000000",
+        "change": false
+      },
+      {
+        "address": "2NEikDNfpVg2FF1uqnCxpUgmmWjh1oLFEwm",
+        "valueKoinu": "3199479000",
+        "change": true
+      }
+    ],
+    "totalSentKoinu": "2000000000",
+    "feeKoinu": "521000",
+    "feeRateKoinuPerKb": "1000000",
+    "estimatedSize": 521
+  },
+  "checksum": "sha256:71a33c39d0440f41edfab3813770665a36f52565ced02260c47587ee0721c771"
+}
